@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>CFBundleExecutable</key><string>Encoche</string>
+    <key>CFBundleIdentifier</key><string>local.encoche.app</string>
+    <key>CFBundleName</key><string>Encoche</string>
+    <key>CFBundleDisplayName</key><string>Encoche</string>
+    <key>CFBundlePackageType</key><string>APPL</string>
+    <key>CFBundleShortVersionString</key><string>0.1.0</string>
+    <key>CFBundleVersion</key><string>1</string>
+    <key>LSMinimumSystemVersion</key><string>14.0</string>
+    <key>LSUIElement</key><true/>
+    <key>NSHighResolutionCapable</key><true/>
+    <key>NSRemindersFullAccessUsageDescription</key><string>Encoche affiche et coche tes Rappels du jour.</string>
+    <key>NSCalendarsFullAccessUsageDescription</key><string>Encoche affiche ta prochaine réunion dans l'encoche.</string>
+    <key>NSCameraUsageDescription</key><string>Encoche affiche le miroir de ta caméra dans l'encoche.</string>
+    <key>NSDownloadsFolderUsageDescription</key><string>Encoche montre tes derniers téléchargements.</string>
+    <key>NSDesktopFolderUsageDescription</key><string>Encoche montre tes dernières captures d'écran.</string>
+    <key>CFBundleIconFile</key><string>AppIcon</string>
+    <key>NSAppleEventsUsageDescription</key><string>Encoche lit le morceau en cours et pilote Spotify / Musique.</string>
+</dict>
+</plist>
