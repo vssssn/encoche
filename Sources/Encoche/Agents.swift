@@ -165,11 +165,14 @@ final class AgentsService: ObservableObject {
 
     /// Ouvre le diff du dépôt dans Terminal.
     static func openDiff(_ cwd: String) {
-        let escaped = cwd.replacingOccurrences(of: "\\", with: "\\\\").replacingOccurrences(of: "\"", with: "\\\"")
+        // Chemin entre apostrophes pour le shell (aucune expansion $(...) possible), puis échappé pour AppleScript.
+        let shellQuoted = "'" + cwd.replacingOccurrences(of: "'", with: "'\\''") + "'"
+        let command = "cd \(shellQuoted) && git --no-pager diff --stat && git diff"
+        let escaped = command.replacingOccurrences(of: "\\", with: "\\\\").replacingOccurrences(of: "\"", with: "\\\"")
         let script = """
         tell application "Terminal"
           activate
-          do script "cd \\"\(escaped)\\" && git --no-pager diff --stat && git diff"
+          do script "\(escaped)"
         end tell
         """
         DispatchQueue.global().async {

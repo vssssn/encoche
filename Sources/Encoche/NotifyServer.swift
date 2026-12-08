@@ -57,15 +57,15 @@ final class NotifyServer: @unchecked Sendable {
         if req.method == "GET" && req.path == "/health" {
             return reply(conn, 200, #"{"ok":true,"app":"encoche"}"#)
         }
-        if req.path == "/debug" && req.headers["x-encoche"] != nil {
+        // Outil de test, désactivé par défaut : `defaults write local.encoche.app debugAPI -bool true`.
+        if req.path == "/debug" && req.headers["x-encoche"] != nil && UserDefaults.standard.bool(forKey: "debugAPI") {
             let q = Dictionary(req.query.split(separator: "&").compactMap { pair -> (String, String)? in
                 let kv = pair.split(separator: "=", maxSplits: 1).map(String.init)
                 return kv.count == 2 ? (kv[0], kv[1].removingPercentEncoding ?? kv[1]) : nil
             }, uniquingKeysWith: { a, _ in a })
             let cb = onDebug
             let box = DebugBox(q)
-            NSLog("Encoche debug reçu: %@", q.description)
-            DispatchQueue.main.async { MainActor.assumeIsolated { NSLog("Encoche debug main"); cb?(box.q) } }
+            DispatchQueue.main.async { MainActor.assumeIsolated { cb?(box.q) } }
             return reply(conn, 200, cb == nil ? #"{"ok":false,"why":"no handler"}"# : #"{"ok":true}"#)
         }
         guard req.method == "POST", ["/notify", "/ask", "/session", "/progress"].contains(req.path) else {
@@ -93,7 +93,8 @@ final class NotifyServer: @unchecked Sendable {
             banner.source = s("source")?.lowercased() ?? "custom"
             banner.accent = s("accent")?.lowercased()
             banner.symbol = s("symbol")
-            banner.url = s("url").flatMap(URL.init(string:))
+            // Seuls les liens web : une notification ne doit pas pouvoir lancer un fichier ou une app.
+            banner.url = s("url").flatMap(URL.init(string:)).flatMap { ["http", "https"].contains($0.scheme?.lowercased() ?? "") ? $0 : nil }
         } else {
             let text = String(decoding: req.body, as: UTF8.self).trimmingCharacters(in: .whitespacesAndNewlines)
             guard !text.isEmpty else { return reply(conn, 400, #"{"error":"empty body"}"#) }

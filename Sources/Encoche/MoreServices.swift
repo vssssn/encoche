@@ -120,6 +120,8 @@ final class GitHubService: ObservableObject {
         var all: [RunItem] = []
         let iso = ISO8601DateFormatter()
         for r in repos {
+            // Nom de dépôt GitHub : uniquement lettres, chiffres, . _ - et /.
+            guard r.allSatisfy({ $0.isLetter || $0.isNumber || "._-/".contains($0) }) else { continue }
             let (out, ok) = await Sh.run("gh api 'repos/\(r)/actions/runs?per_page=4'")
             guard ok, let j = try? JSONSerialization.jsonObject(with: Data(out.utf8)) as? [String: Any] else { continue }
             for w in j["workflow_runs"] as? [[String: Any]] ?? [] {

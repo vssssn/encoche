@@ -42,7 +42,6 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         }
         server?.onDebug = { [weak self] q in
             guard let self else { return }
-            NSLog("Encoche debug: \(q)")
             switch q["cmd"] {
             case "open":
                 if let m = Module(rawValue: q["module"] ?? "") { self.model.tab = m }
